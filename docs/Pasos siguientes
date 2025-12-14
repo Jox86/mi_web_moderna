@@ -1,0 +1,39 @@
+Tarea	Descripción y Por Qué es Importante
+
+1. Configurar el Panel de Administración	Ya tienes el modelo Proyecto. Para gestionar tus proyectos desde la web, debes registrarlo en webapp/admin.py: admin.site.register(Proyecto). Luego, accede a http://127.0.0.1:8000/admin/ con el superusuario que creaste.
+2. Ajustar Configuración para Producción	Esta es la parte más crítica para la seguridad. Tu archivo settings.py está configurado para desarrollo. Debes cambiarlo:
+- DEBUG = False: Nunca debes tener esto en True en producción, ya que expone información sensible.
+- SECRET_KEY: No debe estar escrita directamente en el código. Debes moverla a una variable de entorno.
+- ALLOWED_HOSTS: Cuando DEBUG=False, debes listar aquí los dominios desde los que se puede acceder a tu sitio (ej: ['tu-app.railway.app']). Para desarrollo, puedes usar ['*'], pero cámbialo para producción.
+3. Gestionar Archivos Estáticos (CSS, JS)	En producción, Django no sirve archivos estáticos automáticamente. Debes ejecutar el comando python manage.py collectstatic para recopilar todos los archivos CSS y JS (como los de Bootstrap) en una carpeta que luego servirá tu plataforma de hosting.
+4. Crear un Archivo requirements.txt	Este archivo lista todas las dependencias de Python de tu proyecto (Django, Pillow, etc.). Es obligatorio para que cualquier plataforma pueda instalar lo necesario. Generalo con: pip freeze > requirements.txt.
+
+
+
+🌐 Proceso para Desplegar y Compartir tu Web
+Es importante que entiendas que GitHub Pages NO puede alojar aplicaciones Django. GitHub Pages está diseñado únicamente para sitios web estáticos (HTML, CSS, JS). Una aplicación Django es dinámica, requiere que se ejecute código Python en un servidor y necesita una base de datos.
+
+El flujo correcto es el siguiente:
+
+Subir tu código a un repositorio de GitHub (Git): Esto es para almacenar y compartir el código fuente, no para ejecutarlo.
+
+Elegir una plataforma de despliegue real: Conectas tu repositorio de GitHub a una de estas plataformas, que sí tienen servidores capaces de ejecutar Django.
+
+Compartir el enlace: La plataforma te dará una URL (como https://tu-web.railway.app) que podrás enviar a otras personas.
+
+🚀 Opciones Recomendadas para Desplegar
+Para tu primer despliegue, te recomiendo una Plataforma como Servicio (PaaS). Son las más sencillas de configurar, ya que manejan por ti el servidor, la base de datos y otros detalles de infraestructura.
+
+Plataforma	Ventajas	Enlace
+Railway	Muy fácil de usar, buena integración con GitHub, tiene un plan gratuito generoso. Es ideal para comenzar.	railway.app
+Render	Similar a Railway, también muy popular para proyectos Django, con un plan gratuito.	render.com
+Heroku	El clásico, aunque su plan gratuito ahora es más limitado. Aún es una opción sólida.	heroku.com
+Pasos Comunes para el Despliegue:
+
+Crea un archivo Procfile en la raíz de tu proyecto con esta línea: web: gunicorn core.wsgi. Esto le dice a la plataforma cómo iniciar tu app.
+
+En la plataforma que elijas (ej: Railway), conecta tu repositorio de GitHub.
+
+Configura las variables de entorno (SECRET_KEY, DEBUG, etc.) en el panel de la plataforma, nunca las subas a GitHub.
+
+La plataforma detectará automáticamente tu requirements.txt y Procfile, construirá y desplegará tu aplicación.
